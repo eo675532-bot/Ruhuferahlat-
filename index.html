@@ -1,217 +1,335 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090909">
+<meta name="description" content="Kalbine huzur, ruhuna ferahlık. Ayetler, dualar ve zikir sayacı.">
+<link rel="manifest" href="./manifest.json">
 <title>Ruhu Ferahlat</title>
 <style>
+:root{--bg:#090909;--panel:#171510;--gold:#d2b16d;--gold2:#a98a4d;--muted:#b9ad96;--line:#514329}
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#090909;
- color:#f5f0e5;
- font-family:Arial,sans-serif;
- min-height:100vh;
-}
-header{
- text-align:center;
- padding:35px 15px 20px;
-}
-.logo{font-size:38px;color:#d6b56d}
-h1{font-size:27px;letter-spacing:2px;margin:12px 0 5px}
-.subtitle{color:#b6a98e;font-size:13px}
-main{padding:15px;max-width:550px;margin:auto}
-.card{
- background:linear-gradient(145deg,#1d1a14,#111);
- border:1px solid #8d713e;
- border-radius:20px;
- padding:28px 20px;
- text-align:center;
- margin-top:20px;
-}
-.small{color:#d6b56d;font-size:13px}
-.verse{font-size:25px;line-height:1.6;margin:25px 0}
-.reference{color:#d6b56d;font-size:14px}
-button{
- border:1px solid #b89551;
- background:#b89551;
- color:#111;
- padding:14px 20px;
- border-radius:12px;
- font-size:15px;
- font-weight:bold;
- cursor:pointer;
-}
-.actions{display:flex;gap:10px;justify-content:center;margin-top:25px;flex-wrap:wrap}
-.actions button:last-child{background:transparent;color:#d6b56d}
-.section{
- margin-top:30px;
- border-top:1px solid #383126;
- padding-top:20px;
-}
-.section h2{font-size:18px;color:#d6b56d}
-.favorite{
- background:#191714;
- border-radius:12px;
- padding:15px;
- margin:10px 0;
- color:#eee;
- line-height:1.6;
-}
-nav{
- position:fixed;
- bottom:0;
- left:0;
- right:0;
- background:#15130f;
- border-top:1px solid #59482b;
- display:flex;
- justify-content:space-around;
- padding:15px 5px;
-}
-nav button{
- background:none;
- border:0;
- color:#d6b56d;
- padding:5px;
-}
-footer{
- text-align:center;
- color:#887d68;
- font-size:12px;
- padding:35px 10px 100px;
-}
+body{margin:0;background:var(--bg);color:#f6f0e4;font-family:system-ui,Arial,sans-serif;padding-bottom:88px}
+header{text-align:center;padding:28px 16px 18px}
+.moon{font-size:36px;color:var(--gold)}
+h1{font-size:25px;letter-spacing:3px;margin:8px 0}
+.tag{color:var(--muted);font-size:14px}
+main{max-width:620px;margin:auto;padding:12px 16px}
+.panel{background:linear-gradient(145deg,#1c1912,#111);border:1px solid var(--line);border-radius:20px;padding:22px;margin:14px 0}
+h2{font-size:19px;color:var(--gold);margin:0 0 16px}
+.muted{color:var(--muted)}
+.eyebrow{font-size:12px;letter-spacing:1.5px;color:var(--gold);text-align:center}
+.verse{text-align:center;font-size:23px;line-height:1.65;margin:22px 0}
+.ref{text-align:center;color:var(--gold);font-size:14px}
+button,select,input{font:inherit}
+button{border:1px solid var(--gold2);background:var(--gold);color:#17130b;padding:12px 16px;border-radius:12px;font-weight:650;cursor:pointer}
+button.secondary{background:transparent;color:var(--gold)}
+button:active{transform:scale(.98)}
+.actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.page{display:none}
+.page.active{display:block}
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#15130f;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom))}
+nav button{background:none;border:0;color:var(--muted);font-size:12px;padding:8px 5px;min-width:20%;font-weight:500}
+nav button.active{color:var(--gold)}
+.counter{text-align:center}
+.count{font-size:64px;color:var(--gold);font-variant-numeric:tabular-nums;margin:14px}
+.big{font-size:20px}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+select,input{background:#100f0c;color:#f6f0e4;border:1px solid var(--line);border-radius:10px;padding:11px;min-width:0}
+.listitem{background:#201c14;border:1px solid #3e3320;border-radius:13px;padding:14px;margin:10px 0;line-height:1.6}
+.listitem small{display:block;color:var(--gold);margin-top:7px}
+footer{text-align:center;color:#81765f;font-size:12px;padding:20px}
+.notice{font-size:12px;color:#b8aa8c;line-height:1.5}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">☾</div>
+<div class="moon">☾</div>
 <h1>RUHU FERAHLAT</h1>
-<div class="subtitle">Kalbine huzur, ruhuna ferahlık</div>
+<div class="tag">Kalbine huzur, ruhuna ferahlık</div>
 </header>
 
 <main>
-<div class="card">
-<div class="small">BUGÜNÜN AYETİ</div>
-<div class="verse" id="verse">
-Şüphesiz güçlükle beraber bir kolaylık vardır.
-</div>
-<div class="reference" id="reference">
-İnşirah Suresi · 5. Ayet
-</div>
+
+<section id="home" class="page active">
+<div class="panel">
+<div class="eyebrow">GÜNÜN AYETİ</div>
+<div id="verse" class="verse"></div>
+<div id="reference" class="ref"></div>
 <div class="actions">
-<button onclick="newVerse()">Yeni Ayet</button>
-<button onclick="saveFavorite()">♡ Favorilere Ekle</button>
+<button onclick="nextVerse()">Yeni Ayet</button>
+<button class="secondary" onclick="toggleFavorite()">♡ Favorilere Ekle</button>
 </div>
 </div>
 
-<div class="section">
+<div class="panel">
 <h2>♡ Favori Ayetlerim</h2>
-<div id="favorites">
-<div class="favorite">Henüz favori ayetin yok.</div>
-</div>
+<div id="favorites"></div>
 </div>
 
-<div class="section">
+<div class="panel">
 <h2>✦ Biraz Huzur</h2>
-<p style="color:#c5b99f;line-height:1.8">
-Bazen durmak, nefes almak ve kalbini dinlemek gerekir.
-Unutma, her gecenin ardından yeni bir sabah doğar.
-</p>
+<p class="muted">Bazen durmak, nefes almak ve kalbini dinlemek gerekir. Unutma, her gecenin ardından yeni bir sabah doğar.</p>
 </div>
+</section>
+
+<section id="zikr" class="page">
+<div class="panel counter">
+<h2>Zikir Sayacı</h2>
+<select id="zikrSelect" onchange="changeZikr()">
+<option value="Sübhanallah">Sübhanallah</option>
+<option value="Elhamdülillah">Elhamdülillah</option>
+<option value="Allahu Ekber">Allahu Ekber</option>
+<option value="Estağfirullah">Estağfirullah</option>
+<option value="La ilahe illallah">La ilahe illallah</option>
+</select>
+
+<div id="zikrName" class="big" style="margin-top:18px">Sübhanallah</div>
+<div id="count" class="count">0</div>
+
+<div class="actions">
+<button onclick="increment()">+1 Zikir</button>
+<button class="secondary" onclick="resetCount()">Sıfırla</button>
+</div>
+
+<div class="actions">
+<button class="secondary" onclick="setTarget(33)">33</button>
+<button class="secondary" onclick="setTarget(99)">99</button>
+<button class="secondary" onclick="setTarget(100)">100</button>
+</div>
+
+<p class="muted">Hedef: <span id="target">33</span> · Tamamlanan turlar: <span id="rounds">0</span></p>
+</div>
+
+<div class="panel">
+<h2>Son zikir kaydı</h2>
+<p id="zikrSaved" class="muted">Henüz kayıt yok.</p>
+</div>
+</section>
+
+<section id="duas" class="page">
+<div class="panel">
+<h2>Dualar ve Tesbihat</h2>
+<div id="duaList"></div>
+</div>
+</section>
+
+<section id="reminders" class="page">
+<div class="panel">
+<h2>Günlük Hatırlatma</h2>
+<p class="muted">Bir saat seç. Hatırlatma, bu uygulama açık olduğu sürece kontrol edilir. Tarayıcı kapalıyken günlük bildirim garantisi yoktur.</p>
+<div class="row">
+<input type="time" id="reminderTime" value="08:00">
+<button onclick="saveReminder()">Hatırlatmayı kaydet</button>
+</div>
+<div id="reminderStatus" class="muted" style="margin-top:12px"></div>
+<div class="actions">
+<button class="secondary" onclick="askNotification()">Bildirim izni ver</button>
+</div>
+<p class="notice">Telefon kapalıyken veya uygulama tamamen kapatıldığında güvenilir, zamanlanmış bildirim için yerel Android uygulaması ya da sunucu destekli bildirim altyapısı gerekir.</p>
+</div>
+</section>
+
+<section id="settings" class="page">
+<div class="panel">
+<h2>Uygulama ve çevrimdışı kullanım</h2>
+<p class="muted">Uygulama ziyaret edildikten sonra ana dosyalar önbelleğe alınır. İlk yükleme için internet gerekir.</p>
+<button onclick="clearLocalData()" class="secondary">Yerel verileri temizle</button>
+</div>
+<div class="panel">
+<h2>Hakkında</h2>
+<p class="muted">Ruhu Ferahlat · Kalbine huzur, ruhuna ferahlık.</p>
+</div>
+</section>
+
 </main>
 
-<footer>
-Ruhu Ferahlat · Kalbine iyi bak.
-</footer>
-
 <nav>
-<button onclick="window.scrollTo({top:0,behavior:'smooth'})">⌂ Ana Sayfa</button>
-<button onclick="document.querySelector('.section').scrollIntoView({behavior:'smooth'})">♡ Favoriler</button>
-<button onclick="newVerse()">✦ Yeni Ayet</button>
+<button class="active" data-page="home" onclick="showPage('home',this)">⌂<br>Ana Sayfa</button>
+<button data-page="zikr" onclick="showPage('zikr',this)">◉<br>Zikir</button>
+<button data-page="duas" onclick="showPage('duas',this)">♡<br>Dualar</button>
+<button data-page="reminders" onclick="showPage('reminders',this)">♧<br>Bildirim</button>
+<button data-page="settings" onclick="showPage('settings',this)">⚙<br>Ayarlar</button>
 </nav>
+
+<footer>Ruhu Ferahlat · Allah gönlünüze ferahlık versin.</footer>
 
 <script>
 const verses=[
-{
-text:"Şüphesiz güçlükle beraber bir kolaylık vardır.",
-ref:"İnşirah Suresi · 5. Ayet"
-},
-{
-text:"Allah sabredenlerle beraberdir.",
-ref:"Bakara Suresi · 153. Ayet"
-},
-{
-text:"Kalpler ancak Allah'ı anmakla huzur bulur.",
-ref:"Ra'd Suresi · 28. Ayet"
-},
-{
-text:"Allah hiç kimseye gücünün yeteceğinden fazlasını yüklemez.",
-ref:"Bakara Suresi · 286. Ayet"
-}
+{text:"Şüphesiz güçlükle beraber bir kolaylık vardır.",ref:"İnşirah Suresi · 5. Ayet"},
+{text:"Allah sabredenlerle beraberdir.",ref:"Bakara Suresi · 153. Ayet"},
+{text:"Kalpler ancak Allah'ı anmakla huzur bulur.",ref:"Ra'd Suresi · 28. Ayet"},
+{text:"Allah hiç kimseye gücünün yeteceğinden fazlasını yüklemez.",ref:"Bakara Suresi · 286. Ayet"}
+];
+
+const duas=[
+["Sabah duası","Allah'ım! Bugünümü hayırlı, işlerimi kolay, kalbimi huzurlu eyle. Beni ve sevdiklerimi hayırla koru."],
+["Akşam duası","Allah'ım! Günün sonunda Sana sığınırım. Hatalarımı bağışla, kalbime huzur ver ve yarını hayırlı eyle."],
+["Zorluk anında","Allah'ım! İçime ferahlık ver, işlerimi kolaylaştır ve bana doğru olanı nasip et."],
+["Şükür duası","Allah'ım! Verdiğin nimetler için Sana hamd ederim. Beni şükreden kullarından eyle."]
 ];
 
 let current=0;
-let favorites=JSON.parse(localStorage.getItem("favorites")||"[]");
+let favorites=JSON.parse(localStorage.favs||"[]");
+let count=+(localStorage.zcount||0);
+let target=+(localStorage.ztarget||33);
+let rounds=+(localStorage.zrounds||0);
 
 function showVerse(){
- document.getElementById("verse").textContent=verses[current].text;
- document.getElementById("reference").textContent=verses[current].ref;
+document.getElementById('verse').textContent=verses[current].text;
+document.getElementById('reference').textContent=verses[current].ref;
 }
 
-function newVerse(){
- let next=current;
- while(verses.length>1 && next===current){
-  next=Math.floor(Math.random()*verses.length);
- }
- current=next;
- showVerse();
-}
-
-function saveFavorite(){
- const item=verses[current];
- if(!favorites.some(x=>x.ref===item.ref)){
-  favorites.push(item);
-  localStorage.setItem("favorites",JSON.stringify(favorites));
-  showFavorites();
-  alert("Ayet favorilerine eklendi.");
- }else{
-  alert("Bu ayet zaten favorilerinde.");
- }
-}
-
-function showFavorites(){
- const box=document.getElementById("favorites");
- if(!favorites.length){
-  box.innerHTML='<div class="favorite">Henüz favori ayetin yok.</div>';
-  return;
- }
- box.innerHTML="";
- favorites.forEach((item,index)=>{
-  const div=document.createElement("div");
-  div.className="favorite";
-  const p=document.createElement("p");
-  p.textContent=item.text;
-  const small=document.createElement("small");
-  small.style.color="#d6b56d";
-  small.textContent=item.ref;
-  const remove=document.createElement("button");
-  remove.textContent="Favoriden çıkar";
-  remove.style.marginTop="12px";
-  remove.onclick=()=>{
-   favorites.splice(index,1);
-   localStorage.setItem("favorites",JSON.stringify(favorites));
-   showFavorites();
-  };
-  div.append(p,small,document.createElement("br"),remove);
-  box.appendChild(div);
- });
-}
+function nextVerse(){
+current=(current+1)%verses.length;
 showVerse();
-showFavorites();
+}
+
+function toggleFavorite(){
+let v=verses[current];
+let i=favorites.findIndex(x=>x.ref===v.ref);
+if(i<0)favorites.push(v);
+else favorites.splice(i,1);
+localStorage.favs=JSON.stringify(favorites);
+renderFavorites();
+}
+
+function renderFavorites(){
+let el=document.getElementById('favorites');
+el.innerHTML='';
+if(!favorites.length){
+el.textContent='Henüz favori ayetin yok.';
+return;
+}
+favorites.forEach((v,i)=>{
+let d=document.createElement('div');
+d.className='listitem';
+let p=document.createElement('div');
+p.textContent=v.text;
+let s=document.createElement('small');
+s.textContent=v.ref;
+let b=document.createElement('button');
+b.className='secondary';
+b.textContent='Kaldır';
+b.onclick=()=>{
+favorites.splice(i,1);
+localStorage.favs=JSON.stringify(favorites);
+renderFavorites();
+};
+d.append(p,s,b);
+el.append(d);
+});
+}
+
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b===btn));
+window.scrollTo(0,0);
+}
+
+function renderCount(){
+document.getElementById('count').textContent=count;
+document.getElementById('target').textContent=target;
+document.getElementById('rounds').textContent=rounds;
+document.getElementById('zikrSaved').textContent=localStorage.zlast||'Henüz kayıt yok.';
+}
+
+function increment(){
+count++;
+if(count>=target){
+count=0;
+rounds++;
+localStorage.zlast='Hedef tamamlandı: '+target+' zikir · '+new Date().toLocaleString('tr-TR');
+}
+localStorage.zcount=count;
+localStorage.zrounds=rounds;
+renderCount();
+}
+
+function resetCount(){
+count=0;
+localStorage.zcount=0;
+renderCount();
+}
+
+function setTarget(n){
+target=n;
+localStorage.ztarget=n;
+renderCount();
+}
+
+function changeZikr(){
+document.getElementById('zikrName').textContent=document.getElementById('zikrSelect').value;
+count=0;
+localStorage.zcount=0;
+renderCount();
+}
+
+function renderDuas(){
+let el=document.getElementById('duaList');
+duas.forEach(([t,body])=>{
+let d=document.createElement('div');
+d.className='listitem';
+let h=document.createElement('strong');
+h.textContent=t;
+let p=document.createElement('p');
+p.textContent=body;
+d.append(h,p);
+el.append(d);
+});
+}
+
+async function askNotification(){
+if(!('Notification'in window)){
+alert('Bu tarayıcı bildirimleri desteklemiyor.');
+return;
+}
+let p=await Notification.requestPermission();
+document.getElementById('reminderStatus').textContent=p==='granted'?'Bildirim izni verildi.':'Bildirim izni verilmedi.';
+}
+
+function saveReminder(){
+let t=document.getElementById('reminderTime').value;
+localStorage.rtime=t;
+localStorage.rsent='';
+document.getElementById('reminderStatus').textContent='Hatırlatma saati kaydedildi: '+t+' (uygulama açıkken kontrol edilir).';
+}
+
+function checkReminder(){
+let t=localStorage.rtime;
+if(!t||!('Notification'in window)||Notification.permission!=='granted')return;
+let now=new Date(),key=now.toDateString();
+if(now.toTimeString().slice(0,5)>=t&&localStorage.rsent!==key){
+new Notification('Ruhu Ferahlat',{body:'Bugün kendine bir an ayır: bir ayet oku, kalbini dinlendir.'});
+localStorage.rsent=key;
+}
+}
+
+function clearLocalData(){
+if(confirm('Favoriler ve zikir kayıtları bu telefondan silinsin mi?')){
+['favs','zcount','ztarget','zrounds','zlast','rtime','rsent'].forEach(k=>localStorage.removeItem(k));
+location.reload();
+}
+}
+
+showVerse();
+renderFavorites();
+renderCount();
+renderDuas();
+
+if(localStorage.rtime){
+document.getElementById('reminderTime').value=localStorage.rtime;
+}
+
+if('serviceWorker'in navigator){
+window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+
+setInterval(checkReminder,30000);
 </script>
 </body>
-  </html>
-  
+</html>

@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>Ruhu Ferahlat</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#090909;
+ color:#f5f0e5;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+header{
+ text-align:center;
+ padding:35px 15px 20px;
+}
+.logo{font-size:38px;color:#d6b56d}
+h1{font-size:27px;letter-spacing:2px;margin:12px 0 5px}
+.subtitle{color:#b6a98e;font-size:13px}
+main{padding:15px;max-width:550px;margin:auto}
+.card{
+ background:linear-gradient(145deg,#1d1a14,#111);
+ border:1px solid #8d713e;
+ border-radius:20px;
+ padding:28px 20px;
+ text-align:center;
+ margin-top:20px;
+}
+.small{color:#d6b56d;font-size:13px}
+.verse{font-size:25px;line-height:1.6;margin:25px 0}
+.reference{color:#d6b56d;font-size:14px}
+button{
+ border:1px solid #b89551;
+ background:#b89551;
+ color:#111;
+ padding:14px 20px;
+ border-radius:12px;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.actions{display:flex;gap:10px;justify-content:center;margin-top:25px;flex-wrap:wrap}
+.actions button:last-child{background:transparent;color:#d6b56d}
+.section{
+ margin-top:30px;
+ border-top:1px solid #383126;
+ padding-top:20px;
+}
+.section h2{font-size:18px;color:#d6b56d}
+.favorite{
+ background:#191714;
+ border-radius:12px;
+ padding:15px;
+ margin:10px 0;
+ color:#eee;
+ line-height:1.6;
+}
+nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ background:#15130f;
+ border-top:1px solid #59482b;
+ display:flex;
+ justify-content:space-around;
+ padding:15px 5px;
+}
+nav button{
+ background:none;
+ border:0;
+ color:#d6b56d;
+ padding:5px;
+}
+footer{
+ text-align:center;
+ color:#887d68;
+ font-size:12px;
+ padding:35px 10px 100px;
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">☾</div>
+<h1>RUHU FERAHLAT</h1>
+<div class="subtitle">Kalbine huzur, ruhuna ferahlık</div>
+</header>
+
+<main>
+<div class="card">
+<div class="small">BUGÜNÜN AYETİ</div>
+<div class="verse" id="verse">
+Şüphesiz güçlükle beraber bir kolaylık vardır.
+</div>
+<div class="reference" id="reference">
+İnşirah Suresi · 5. Ayet
+</div>
+<div class="actions">
+<button onclick="newVerse()">Yeni Ayet</button>
+<button onclick="saveFavorite()">♡ Favorilere Ekle</button>
+</div>
+</div>
+
+<div class="section">
+<h2>♡ Favori Ayetlerim</h2>
+<div id="favorites">
+<div class="favorite">Henüz favori ayetin yok.</div>
+</div>
+</div>
+
+<div class="section">
+<h2>✦ Biraz Huzur</h2>
+<p style="color:#c5b99f;line-height:1.8">
+Bazen durmak, nefes almak ve kalbini dinlemek gerekir.
+Unutma, her gecenin ardından yeni bir sabah doğar.
+</p>
+</div>
+</main>
+
+<footer>
+Ruhu Ferahlat · Kalbine iyi bak.
+</footer>
+
+<nav>
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})">⌂ Ana Sayfa</button>
+<button onclick="document.querySelector('.section').scrollIntoView({behavior:'smooth'})">♡ Favoriler</button>
+<button onclick="newVerse()">✦ Yeni Ayet</button>
+</nav>
+
+<script>
+const verses=[
+{
+text:"Şüphesiz güçlükle beraber bir kolaylık vardır.",
+ref:"İnşirah Suresi · 5. Ayet"
+},
+{
+text:"Allah sabredenlerle beraberdir.",
+ref:"Bakara Suresi · 153. Ayet"
+},
+{
+text:"Kalpler ancak Allah'ı anmakla huzur bulur.",
+ref:"Ra'd Suresi · 28. Ayet"
+},
+{
+text:"Allah hiç kimseye gücünün yeteceğinden fazlasını yüklemez.",
+ref:"Bakara Suresi · 286. Ayet"
+}
+];
+
+let current=0;
+let favorites=JSON.parse(localStorage.getItem("favorites")||"[]");
+
+function showVerse(){
+ document.getElementById("verse").textContent=verses[current].text;
+ document.getElementById("reference").textContent=verses[current].ref;
+}
+
+function newVerse(){
+ let next=current;
+ while(verses.length>1 && next===current){
+  next=Math.floor(Math.random()*verses.length);
+ }
+ current=next;
+ showVerse();
+}
+
+function saveFavorite(){
+ const item=verses[current];
+ if(!favorites.some(x=>x.ref===item.ref)){
+  favorites.push(item);
+  localStorage.setItem("favorites",JSON.stringify(favorites));
+  showFavorites();
+  alert("Ayet favorilerine eklendi.");
+ }else{
+  alert("Bu ayet zaten favorilerinde.");
+ }
+}
+
+function showFavorites(){
+ const box=document.getElementById("favorites");
+ if(!favorites.length){
+  box.innerHTML='<div class="favorite">Henüz favori ayetin yok.</div>';
+  return;
+ }
+ box.innerHTML="";
+ favorites.forEach((item,index)=>{
+  const div=document.createElement("div");
+  div.className="favorite";
+  const p=document.createElement("p");
+  p.textContent=item.text;
+  const small=document.createElement("small");
+  small.style.color="#d6b56d";
+  small.textContent=item.ref;
+  const remove=document.createElement("button");
+  remove.textContent="Favoriden çıkar";
+  remove.style.marginTop="12px";
+  remove.onclick=()=>{
+   favorites.splice(index,1);
+   localStorage.setItem("favorites",JSON.stringify(favorites));
+   showFavorites();
+  };
+  div.append(p,small,document.createElement("br"),remove);
+  box.appendChild(div);
+ });
+}
+showVerse();
+showFavorites();
+</script>
+</body>
+  </html>
+  
